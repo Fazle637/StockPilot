@@ -53,7 +53,7 @@ Usernames are visible to other signed-in users as note authors.
 | SQL injection | SQLAlchemy ORM with bound parameters and no raw SQL; search text is limited to 100 characters; the owner filter is applied before the search filter | `app/routes.py`: `list_products` | `tests/test_sql_injection.py` (11 tests: classic, UNION, DROP TABLE, wildcard and over-length payloads) |
 | Secrets in the repository | `.env` is not tracked; `.env.example` is shipped; the app refuses to start without `SECRET_KEY` | `app/__init__.py`; `.gitignore` | `test_app_refuses_to_start_without_a_secret_key` (missing and empty key); `.env` exclusion is enforced by `.gitignore` and checked with `git ls-files` |
 
-## 4. Known gaps (being closed)
+## 4. Known limitations
 
 - Login and registration rate limiting is per client address and kept in memory: counts reset on restart, are not shared between server processes, and behind a reverse proxy the proxy must pass the real client address.
 - There is no per-account limit (limits are per client address only), so an attack spread over many addresses is not slowed.
