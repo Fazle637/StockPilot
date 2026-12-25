@@ -1,4 +1,4 @@
-import os
+﻿import os
 from datetime import timedelta
 
 from flask import Flask, jsonify, render_template
@@ -122,9 +122,10 @@ def create_app(test_config=None):
         )
         return response
 
-    # Create any missing tables so a fresh clone works without manual setup.
-    # Existing tables and data are left untouched.
-    with app.app_context():
-        db.create_all()
+    # Automatically initialize databases in testing environments.
+    # Production databases are initialized by a dedicated deployment step.
+    if app.config.get("TESTING") or app.config.get("AUTO_CREATE_DB", False):
+        with app.app_context():
+            db.create_all()
 
     return app

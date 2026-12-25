@@ -1,4 +1,4 @@
-# StockPilot — Inventory and Order Management System
+﻿# StockPilot — Inventory and Order Management System
 
 StockPilot is a web-based inventory and order management application developed using Python and Flask. It allows authenticated users to manage products, track inventory quantities, create orders, and collaborate through shared stock notes.
 
@@ -113,24 +113,53 @@ Activate it in Windows PowerShell:
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### Configure environment variables
 
-Create a `.env` file in the project root, next to `run.py`.
-
-Generate a random secret key:
+Create your local `.env` file by copying the example:
 
 ```powershell
-python -c "import secrets; print(secrets.token_hex(32))"
+Copy-Item .env.example .env
 ```
 
-Add the following configuration to `.env`:
+Generate a secure application secret using Python:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copy the generated value. You will use it as `SECRET_KEY`.
+
+Next, generate a separate PostgreSQL password by running the same command again:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copy this second value for `POSTGRES_PASSWORD`.
+
+Open `.env`:
+
+```powershell
+code .env
+```
+
+Replace the placeholder values with your two generated values:
 
 ```dotenv
-SECRET_KEY=replace_with_your_generated_secret
+SECRET_KEY=replace-with-a-long-random-secret
 DATABASE_URL=sqlite:///stockpilot.db
+SESSION_COOKIE_SECURE=false
+POSTGRES_PASSWORD=replace-with-a-strong-random-password
 ```
 
-Replace the secret placeholder with the generated value. Do not commit `.env` or share its contents. The `.env.example` file documents the required configuration variables.
+**Important:**
+- Replace both example values with your actual generated values.
+- Do not put quotation marks around the values.
+- Keep `.env` in the project root, next to `compose.yaml`.
+- Never commit `.env` to GitHub. It contains private credentials and is excluded by `.gitignore`.
+- Keep `.env.example` in the repository so other developers can configure their own credentials.
+- Local development uses SQLite. Docker Compose overrides `DATABASE_URL` inside its containers to use PostgreSQL.
+- `SESSION_COOKIE_SECURE=false` is for local HTTP development. Use `true` when deploying behind HTTPS.
 
 ## Database Setup
 

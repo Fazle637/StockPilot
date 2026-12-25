@@ -1,0 +1,35 @@
+﻿# Python environments
+.venv/
+.venv-1/
+
+# Git
+.git/
+
+# Secrets
+.env
+
+# Local databases and backups
+instance/
+StockPilot_backup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor files
+.vscode/
+
+# Test files
+tests/
+
+# Local uploads (provided through a persistent Docker volume)
+uploads/*
+!uploads/.gitkeep
+
+app/uploads/*
+!app/uploads/.gitkeep
+
+# Windows files
+Thumbs.db
+Desktop.ini

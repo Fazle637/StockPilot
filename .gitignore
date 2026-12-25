@@ -24,3 +24,6 @@ app/uploads/*
 
 # Editor settings
 .vscode/
+
+# Local backups
+StockPilot_backup/
